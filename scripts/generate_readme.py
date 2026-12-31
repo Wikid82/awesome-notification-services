@@ -58,6 +58,8 @@ def build() -> dict:
     sections = []
     for cat in categories():
         lines = entries(cat, f"docs/{cat.name}/")
+        if not lines:
+            continue
         sections.append(f"### [{category_title(cat)}](docs/{cat.name}/index.md)\n\n" + "\n".join(lines))
     out[readme] = replace_block(readme.read_text(encoding="utf-8"), "\n\n".join(sections), readme)
     for cat in categories():

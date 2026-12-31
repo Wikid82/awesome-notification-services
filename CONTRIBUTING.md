@@ -6,7 +6,8 @@ someone evaluating notification and alerting services.
 ## Adding a service
 
 1. **Pick a category** folder under `docs/`:
-   `self-hosted-push`, `chat-messaging`, `mobile-push`, `email-sms`, `incident-on-call`
+   `self-hosted-push`, `chat-messaging`, `hosted-push` (hosted push), `email-gateways`, `sms-voice`,
+   `protocols-brokers`, `incident-on-call`
    or `routers-libraries`. To propose a new category, open an issue first.
 2. **Create one file** named after the service, using a lowercase hyphenated slug, for
    example `docs/self-hosted-push/ntfy.md`.

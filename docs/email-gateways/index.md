@@ -1,14 +1,13 @@
 ---
-title: "Email & SMS Gateways"
+title: "Email & Transactional Mail"
 ---
 
-# Email & SMS Gateways
+# Email & Transactional Mail
 
-Delivery gateways for transactional email and SMS.
+Delivery gateways and APIs for transactional email.
 
 <!-- services:start -->
 - [Mailgun](mailgun.md) - Email delivery API with sending, receiving and tracking features.
 - [Postmark](postmark.md) - Transactional email service focused on delivery speed.
 - [Resend](resend.md) - Developer-focused email API for transactional email.
-- [Twilio](twilio.md) - Communications platform with SMS, voice and messaging APIs.
 <!-- services:end -->
