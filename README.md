@@ -18,6 +18,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- services:start -->
 ### [Chat & Messaging Platforms](docs/chat-messaging/index.md)
 
+- [Backspace](docs/chat-messaging/backspace.md) - Self-hosted federated chat platform with voice, video and a REST API.
 - [Discord](docs/chat-messaging/discord.md) - Chat platform with incoming webhooks and a bot API.
 - [Matrix](docs/chat-messaging/matrix.md) - Open standard for decentralized, interoperable real-time communication.
 - [Mattermost](docs/chat-messaging/mattermost.md) - Open-core team collaboration platform with incoming webhooks.

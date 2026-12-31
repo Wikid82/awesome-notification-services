@@ -8,6 +8,7 @@ description: "Team chat and messaging platforms that accept webhooks or bot mess
 Team chat and messaging platforms that accept webhooks or bot messages.
 
 <!-- services:start -->
+- [Backspace](backspace.md) - Self-hosted federated chat platform with voice, video and a REST API.
 - [Discord](discord.md) - Chat platform with incoming webhooks and a bot API.
 - [Matrix](matrix.md) - Open standard for decentralized, interoperable real-time communication.
 - [Mattermost](mattermost.md) - Open-core team collaboration platform with incoming webhooks.
