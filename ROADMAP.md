@@ -10,7 +10,7 @@ Category & Directory Updates
 
 Chat & Messaging Platforms (docs/chat-messaging/)
 [ ] ArabyBot
-[ ] Backspace
+[x] Backspace
 [ ] Bale
 [ ] Delta Chat
 [ ] DingTalk

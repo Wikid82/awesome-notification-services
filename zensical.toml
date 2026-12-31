@@ -15,6 +15,7 @@ nav = [
   { "Home" = "index.md" },
   { "Chat & Messaging Platforms" = [
     "chat-messaging/index.md",
+    { "Backspace" = "chat-messaging/backspace.md" },
     { "Discord" = "chat-messaging/discord.md" },
     { "Matrix" = "chat-messaging/matrix.md" },
     { "Mattermost" = "chat-messaging/mattermost.md" },
