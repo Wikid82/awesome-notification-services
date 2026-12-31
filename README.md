@@ -46,6 +46,10 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - [PagerDuty](docs/incident-on-call/pagerduty.md) - Incident response platform with on-call scheduling and escalations.
 - [Uptime Kuma](docs/incident-on-call/uptime-kuma.md) - Self-hosted monitoring tool with many notification channels.
 
+### [Protocols & Message Brokers](docs/protocols-brokers/index.md)
+
+- [WebPush (VAPID)](docs/protocols-brokers/webpush.md) - Open HTTP standard for encrypted push notifications to browsers and apps.
+
 ### [Notification Routers & Libraries](docs/routers-libraries/index.md)
 
 - [Apprise](docs/routers-libraries/apprise.md) - Python library and CLI that sends notifications to many services.

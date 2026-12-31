@@ -45,6 +45,7 @@ nav = [
   ] },
   { "Protocols & Message Brokers" = [
     "protocols-brokers/index.md",
+    { "WebPush (VAPID)" = "protocols-brokers/webpush.md" },
   ] },
   { "Notification Routers & Libraries" = [
     "routers-libraries/index.md",

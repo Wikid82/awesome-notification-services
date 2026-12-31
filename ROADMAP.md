@@ -141,7 +141,7 @@ Protocols & Message Brokers (docs/protocols-brokers/)
 [ ] MQTT
 [ ] SMPP (Short Message Peer-to-Peer)
 [ ] Syslog / Remote Syslog
-[ ] WebPush (VAPID)
+[x] WebPush (VAPID)
 Self-Hosted Push & Alerting (docs/self-hosted-push/)
 [ ] Chanify
 [x] Gorush
