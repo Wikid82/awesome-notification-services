@@ -1,4 +1,5 @@
 {
+    "git.pruneOnFetch": true,
     "cSpell.words": [
         "Amonit",
         "anypush",
