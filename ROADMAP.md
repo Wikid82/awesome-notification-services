@@ -84,7 +84,7 @@ Hosted Push Services & Apps (docs/hosted-push/)
 [ ] Nowlark
 [ ] OneSignal
 [ ] Opush
-[ ] Pinglet
+[x] Pinglet
 [ ] Prowl
 [x] Pushbullet
 [ ] Pushed

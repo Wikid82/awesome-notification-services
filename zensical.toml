@@ -32,6 +32,7 @@ nav = [
   { "Hosted Push Services & Apps" = [
     "hosted-push/index.md",
     { "Bark" = "hosted-push/bark.md" },
+    { "Pinglet" = "hosted-push/pinglet.md" },
     { "Pushbullet" = "hosted-push/pushbullet.md" },
     { "Pushover" = "hosted-push/pushover.md" },
     { "Simplepush" = "hosted-push/simplepush.md" },
