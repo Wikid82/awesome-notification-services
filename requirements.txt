@@ -1,0 +1,4 @@
+# Site build
+zensical==0.1.8
+# Repository scripts (scripts/*.py)
+PyYAML==6.0.5

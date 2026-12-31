@@ -1,0 +1,17 @@
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+# 429 = rate limited; 403 = bot protection on some vendor sites.
+accept = ["200..=299", "403", "429"]
+exclude = [
+  # Not published until the first Pages deployment.
+  '^https://wikid82\.github\.io/awesome-notification-services',
+  # Sites known to block automated requests.
+  '^https://(www\.)?twilio\.com',
+  '^https://(www\.)?pushbullet\.com',
+  '^https://docs\.pushbullet\.com',
+  '^https://slack\.com',
+  '^https://api\.slack\.com',
+  '^https://discord\.com',
+]

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "prCreation": "immediate",
+  "automerge": false,
+  "dependencyDashboardTitle": "Dependency Dashboard",
+  "timezone": "America/New_York",
+  "enabledManagers": ["github-actions", "pip_requirements"],
+  "packageRules": [
+    {
+      "description": "Group GitHub Actions updates into one weekly PR",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Keep Zensical and Python dependencies updated weekly",
+      "matchManagers": ["pip_requirements"],
+      "groupName": "Python dependencies",
+      "schedule": ["before 6am on monday"]
+    }
+  ]
+}

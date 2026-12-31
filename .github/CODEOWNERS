@@ -1,0 +1,8 @@
+# Default owner for everything in the repository
+*                   @Wikid82
+
+# CI, deployment and dependency automation
+/.github/           @Wikid82
+/renovate.json      @Wikid82
+/scripts/           @Wikid82
+/zensical.toml      @Wikid82

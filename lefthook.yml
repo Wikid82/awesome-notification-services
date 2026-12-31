@@ -1,0 +1,14 @@
+# https://lefthook.dev - install hooks with `lefthook install`
+pre-commit:
+  parallel: false
+  commands:
+    generate-indexes:
+      glob: "{docs/**/*.md,README.md,zensical.toml}"
+      run: python scripts/generate_readme.py
+      stage_fixed: true
+    validate:
+      glob: "docs/**/*.md"
+      run: python scripts/validate.py
+    markdownlint:
+      glob: "*.md"
+      run: npx --yes markdownlint-cli2@0.18.1 {staged_files}
