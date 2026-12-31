@@ -3,7 +3,7 @@ title: "UnifiedPush"
 description: "Open protocol for decentralized push notification delivery."
 url: "https://unifiedpush.org/"
 docs_url: "https://unifiedpush.org/developers/spec/"
-self_hosted: true
+hosting: protocol
 auth: "None / Endpoint URL"
 license: "Apache-2.0"
 tags:

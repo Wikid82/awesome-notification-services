@@ -7,10 +7,29 @@ import sys
 
 from common import ROOT, categories, read_frontmatter, services
 
-REQUIRED = ["title", "description", "url", "docs_url", "self_hosted", "auth", "license", "tags"]
+REQUIRED = ["title", "description", "url", "docs_url", "hosting", "auth", "license", "tags"]
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*\.md$")
 SECTIONS = ["## Key features", "## Authentication and integration", "## Links"]
-SELF_HOSTED = {True, False, "optional"}
+HOSTING = {"self-hosted", "hybrid", "hosted", "library", "protocol"}
+
+
+def check_hosting(value) -> str | None:
+    allowed = ", ".join(sorted(HOSTING))
+    if isinstance(value, str):
+        if value not in HOSTING:
+            return f"hosting must be one of {allowed}"
+        return None
+    if isinstance(value, list):
+        if not value or not all(isinstance(v, str) and v in HOSTING for v in value):
+            return f"hosting values must be from {allowed}"
+        if len(value) != len(set(value)):
+            return "hosting list must not contain duplicate values"
+        if len(value) == 1:
+            return "use a single string instead of a one-item list for hosting"
+        if len(value) > 2 or "library" not in value:
+            return "hosting may only have two values when one of them is 'library'"
+        return None
+    return f"hosting must be one of {allowed}, or a two-item list including 'library'"
 
 
 def check(path) -> list[str]:
@@ -34,8 +53,10 @@ def check(path) -> list[str]:
     for key in ("url", "docs_url"):
         if isinstance(fm.get(key), str) and not fm[key].startswith("https://"):
             errs.append(f"{rel}: {key} must be an https:// URL")
-    if "self_hosted" in fm and fm["self_hosted"] not in SELF_HOSTED:
-        errs.append(f"{rel}: self_hosted must be true, false or optional")
+    if "hosting" in fm and fm["hosting"] not in (None, "", []):
+        err = check_hosting(fm["hosting"])
+        if err:
+            errs.append(f"{rel}: {err}")
     tags = fm.get("tags")
     if tags is not None and not (isinstance(tags, list) and all(isinstance(t, str) for t in tags)):
         errs.append(f"{rel}: tags must be a list of strings")

@@ -3,7 +3,7 @@ title: "Discord"
 description: "Chat platform with incoming webhooks and a bot API."
 url: "https://discord.com/"
 docs_url: "https://discord.com/developers/docs/resources/webhook"
-self_hosted: false
+hosting: hosted
 auth: "Webhook URL / Bot Token"
 license: "Proprietary"
 tags:

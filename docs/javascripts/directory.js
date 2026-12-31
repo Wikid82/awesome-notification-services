@@ -32,8 +32,9 @@
       let visible = 0;
 
       for (const item of items) {
+        const hostingValues = (item.dataset.hosting || "").split(/\s+/);
         const matchHosting =
-          activeHosting === "all" || item.dataset.hosting === activeHosting;
+          activeHosting === "all" || hostingValues.includes(activeHosting);
         const matchCategory = cat === "all" || item.dataset.category === cat;
         const matchQuery = !query || (item.dataset.search || "").includes(query);
         const show = matchHosting && matchCategory && matchQuery;

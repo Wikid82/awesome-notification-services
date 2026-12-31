@@ -3,7 +3,7 @@ title: "Twilio"
 description: "Communications platform with SMS, voice and messaging APIs."
 url: "https://www.twilio.com/"
 docs_url: "https://www.twilio.com/docs/messaging/api"
-self_hosted: false
+hosting: hosted
 auth: "API Token"
 license: "Proprietary"
 tags:

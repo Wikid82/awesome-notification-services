@@ -3,7 +3,7 @@ title: "Uptime Kuma"
 description: "Self-hosted monitoring tool with many notification channels."
 url: "https://github.com/louislam/uptime-kuma"
 docs_url: "https://github.com/louislam/uptime-kuma/wiki/Notification-Methods"
-self_hosted: true
+hosting: self-hosted
 auth: "None (outbound providers)"
 license: "MIT"
 tags:

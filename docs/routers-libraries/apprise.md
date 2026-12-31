@@ -3,7 +3,7 @@ title: "Apprise"
 description: "Python library and CLI that sends notifications to many services."
 url: "https://github.com/caronc/apprise"
 docs_url: "https://appriseit.com/"
-self_hosted: true
+hosting: [self-hosted, library]
 auth: "Service URL"
 license: "BSD-2-Clause"
 tags:

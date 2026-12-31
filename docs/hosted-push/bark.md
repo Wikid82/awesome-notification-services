@@ -3,7 +3,7 @@ title: "Bark"
 description: "iOS app that pushes notifications through a simple URL-based API."
 url: "https://github.com/Finb/Bark"
 docs_url: "https://bark.day.app/#/tutorial"
-self_hosted: optional
+hosting: hybrid
 auth: "Device Key"
 license: "MIT"
 tags:

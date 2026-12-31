@@ -3,7 +3,7 @@ title: "Gotify"
 description: "Self-hosted server for sending and receiving messages in real time."
 url: "https://gotify.net/"
 docs_url: "https://gotify.net/docs/pushmsg"
-self_hosted: true
+hosting: self-hosted
 auth: "API Token"
 license: "MIT"
 tags:

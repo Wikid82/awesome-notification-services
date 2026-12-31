@@ -3,7 +3,7 @@ title: "Mattermost"
 description: "Open-core team collaboration platform with incoming webhooks."
 url: "https://mattermost.com/"
 docs_url: "https://developers.mattermost.com/integrate/webhooks/incoming/"
-self_hosted: optional
+hosting: hybrid
 auth: "Webhook URL / Bot Token"
 license: "AGPL-3.0-only"
 tags:

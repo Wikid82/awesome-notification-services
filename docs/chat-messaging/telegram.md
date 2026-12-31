@@ -3,7 +3,7 @@ title: "Telegram"
 description: "Messaging platform with a free HTTP Bot API."
 url: "https://telegram.org/"
 docs_url: "https://core.telegram.org/bots/api"
-self_hosted: false
+hosting: hosted
 auth: "Bot Token"
 license: "Proprietary"
 tags:

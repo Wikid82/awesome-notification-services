@@ -3,7 +3,7 @@ title: "Hermes"
 description: "Go notification library with SSRF-safe delivery and retries."
 url: "https://github.com/StyxWorks/hermes"
 docs_url: "https://styxworks.github.io/hermes/"
-self_hosted: true
+hosting: library
 auth: "Provider Credentials"
 license: "MIT"
 tags:

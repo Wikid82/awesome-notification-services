@@ -3,7 +3,7 @@ title: "Resend"
 description: "Developer-focused email API for transactional email."
 url: "https://resend.com/"
 docs_url: "https://resend.com/docs/api-reference/introduction"
-self_hosted: false
+hosting: hosted
 auth: "API Token"
 license: "Proprietary"
 tags:

@@ -3,7 +3,7 @@ title: "Zulip"
 description: "Open-source team chat organized around topic-based threads."
 url: "https://zulip.com/"
 docs_url: "https://zulip.com/api/"
-self_hosted: optional
+hosting: hybrid
 auth: "API Key / Bot Token"
 license: "Apache-2.0"
 tags:

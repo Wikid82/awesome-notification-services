@@ -55,18 +55,33 @@
   {%- endif -%}
 {%- endmacro %}
 
-{% macro hosting_badge(sh) -%}
-  {%- if sh == "optional" -%}
-    <span class="ans-badge ans-badge--optional" title="Hosted or self-hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Hybrid</span>
-  {%- elif sh -%}
+{% macro single_hosting_badge(kind) -%}
+  {%- if kind == "self-hosted" -%}
     <span class="ans-badge ans-badge--self-hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Self-hosted</span>
+  {%- elif kind == "hybrid" -%}
+    <span class="ans-badge ans-badge--hybrid" title="Hosted or self-hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Hybrid</span>
+  {%- elif kind == "library" -%}
+    <span class="ans-badge ans-badge--library" title="Code library or CLI package"><span class="ans-badge-dot" aria-hidden="true"></span>Library</span>
+  {%- elif kind == "protocol" -%}
+    <span class="ans-badge ans-badge--protocol" title="Open protocol or specification"><span class="ans-badge-dot" aria-hidden="true"></span>Protocol</span>
   {%- else -%}
     <span class="ans-badge ans-badge--hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Hosted</span>
   {%- endif -%}
 {%- endmacro %}
 
-{% macro hosting_key(sh) -%}
-  {%- if sh == "optional" -%}optional{%- elif sh -%}self-hosted{%- else -%}hosted{%- endif -%}
+{% macro hosting_badges(val) -%}
+  {%- set items = [val] if val is string else (val | default(["hosted"])) -%}
+  <span class="ans-badge-group">
+    {%- for kind in items -%}
+      {%- if kind != "library" -%}{{ single_hosting_badge(kind) }}{%- endif -%}
+    {%- endfor -%}
+    {%- if "library" in items -%}{{ single_hosting_badge("library") }}{%- endif -%}
+  </span>
+{%- endmacro %}
+
+{% macro hosting_keys(val) -%}
+  {%- set items = [val] if val is string else (val | default(["hosted"])) -%}
+  {{- items | join(" ") -}}
 {%- endmacro %}
 
 {% block content %}
@@ -74,7 +89,7 @@
   {% set is_home = cur_url in ["", "/", "index.html"] %}
 
   {# Locate matching category section when viewing a category index page. #}
-  {% set ns = namespace(cat=none, total_svcs=0, total_cats=0, self_hosted=0, optional=0, hosted=0) %}
+  {% set ns = namespace(cat=none, total_svcs=0, total_cats=0, self_hosted=0, hybrid=0, libraries=0, protocols=0) %}
   {% for section in nav.items %}
     {% if section.children %}
       {% set ns.total_cats = ns.total_cats + 1 %}
@@ -83,13 +98,19 @@
           {% set ns.cat = section %}
         {% elif not child.is_index %}
           {% set ns.total_svcs = ns.total_svcs + 1 %}
-          {% set sh = child.meta.self_hosted if child.meta else false %}
-          {% if sh == "optional" %}
-            {% set ns.optional = ns.optional + 1 %}
-          {% elif sh %}
+          {% set hraw = child.meta.hosting if child.meta and child.meta.hosting else "hosted" %}
+          {% set hlist = [hraw] if hraw is string else hraw %}
+          {% if "self-hosted" in hlist %}
             {% set ns.self_hosted = ns.self_hosted + 1 %}
-          {% else %}
-            {% set ns.hosted = ns.hosted + 1 %}
+          {% endif %}
+          {% if "hybrid" in hlist %}
+            {% set ns.hybrid = ns.hybrid + 1 %}
+          {% endif %}
+          {% if "library" in hlist %}
+            {% set ns.libraries = ns.libraries + 1 %}
+          {% endif %}
+          {% if "protocol" in hlist %}
+            {% set ns.protocols = ns.protocols + 1 %}
           {% endif %}
         {% endif %}
       {% endfor %}
@@ -113,7 +134,13 @@
         <span class="ans-stat"><strong>{{ ns.total_svcs }}</strong> services</span>
         <span class="ans-stat"><strong>{{ ns.total_cats }}</strong> categories</span>
         <span class="ans-stat"><strong>{{ ns.self_hosted }}</strong> self-hosted</span>
-        <span class="ans-stat" title="Hosted or self-hosted"><strong>{{ ns.optional }}</strong> hybrid</span>
+        <span class="ans-stat" title="Hosted or self-hosted"><strong>{{ ns.hybrid }}</strong> hybrid</span>
+        {% if ns.libraries > 0 %}
+          <span class="ans-stat"><strong>{{ ns.libraries }}</strong> libraries</span>
+        {% endif %}
+        {% if ns.protocols > 0 %}
+          <span class="ans-stat"><strong>{{ ns.protocols }}</strong> protocol{{ "" if ns.protocols == 1 else "s" }}</span>
+        {% endif %}
         <a class="ans-stat-link" href="#directory">Jump to list &darr;</a>
       </div>
 
@@ -180,7 +207,9 @@
           <div class="ans-chips" role="group" aria-label="Filter by hosting type">
             <button type="button" class="ans-chip is-active" data-ans-filter="all" aria-pressed="true">All</button>
             <button type="button" class="ans-chip" data-ans-filter="self-hosted" aria-pressed="false">Self-hosted</button>
-            <button type="button" class="ans-chip" data-ans-filter="optional" aria-pressed="false" title="Hosted or self-hosted">Hybrid</button>
+            <button type="button" class="ans-chip" data-ans-filter="hybrid" aria-pressed="false" title="Hosted or self-hosted">Hybrid</button>
+            <button type="button" class="ans-chip" data-ans-filter="library" aria-pressed="false">Library</button>
+            <button type="button" class="ans-chip" data-ans-filter="protocol" aria-pressed="false">Protocol</button>
             <button type="button" class="ans-chip" data-ans-filter="hosted" aria-pressed="false">Hosted</button>
           </div>
           <span class="ans-result-count" data-ans-count aria-live="polite">{{ ns.total_svcs }} services</span>
@@ -198,10 +227,11 @@
               {% for child in section.children %}
                 {% if not child.is_index %}
                   {% set m = child.meta if child.meta else {} %}
-                  {% set sh_key = hosting_key(m.self_hosted) | trim %}
-                  {% set sh_search = "hybrid self-hosted hosted optional" if sh_key == "optional" else sh_key %}
-                  {% set search_blob = (m.title | default(child.title) ~ " " ~ m.description | default("") ~ " " ~ section.title ~ " " ~ sh_search ~ " " ~ m.license | default("") ~ " " ~ m.auth | default("") ~ " " ~ (m.tags | default([]) | join(" "))) | lower %}
-                  <li class="ans-dir-item" data-title="{{ (m.title | default(child.title)) | e }}" data-category="{{ cns.idx_url | e }}" data-hosting="{{ sh_key }}" data-search="{{ search_blob | e }}">
+                  {% set hval = m.hosting if m.hosting else "hosted" %}
+                  {% set h_keys = hosting_keys(hval) | trim %}
+                  {% set h_filter = h_keys ~ (" self-hosted hosted" if "hybrid" in h_keys else "") %}
+                  {% set search_blob = (m.title | default(child.title) ~ " " ~ m.description | default("") ~ " " ~ section.title ~ " " ~ h_filter ~ " " ~ m.license | default("") ~ " " ~ m.auth | default("") ~ " " ~ (m.tags | default([]) | join(" "))) | lower %}
+                  <li class="ans-dir-item" data-title="{{ (m.title | default(child.title)) | e }}" data-category="{{ cns.idx_url | e }}" data-hosting="{{ h_filter | e }}" data-search="{{ search_blob | e }}">
                     <div class="ans-dir-main">
                       <div class="ans-dir-heading">
                         <a class="ans-dir-link" href="{{ child.url | url }}">{{ (m.title | default(child.title)) | e }}</a>
@@ -212,7 +242,7 @@
                       {% endif %}
                     </div>
                     <div class="ans-dir-meta">
-                      {{ hosting_badge(m.self_hosted) }}
+                      {{ hosting_badges(hval) }}
                       {% if m.license %}
                         <span class="ans-license-text">{{ m.license | e }}</span>
                       {% endif %}
@@ -290,7 +320,7 @@
                   {% endif %}
                 </div>
                 <div class="ans-dir-meta">
-                  {{ hosting_badge(m.self_hosted) }}
+                  {{ hosting_badges(m.hosting) }}
                   {% if m.license %}
                     <span class="ans-license-text">{{ m.license | e }}</span>
                   {% endif %}
@@ -314,13 +344,12 @@
 
   {% elif page.meta and page.meta.docs_url %}
     {% include "partials/actions.html" %}
-    {% set sh = page.meta.self_hosted %}
     {% set card_html %}
       <div class="ans-service-card">
         <div class="ans-service-facts">
           <div>
-            <span class="ans-fact-label">Hosting</span>
-            {{ hosting_badge(sh) }}
+            <span class="ans-fact-label">Type</span>
+            {{ hosting_badges(page.meta.hosting) }}
           </div>
           <div>
             <span class="ans-fact-label">Authentication</span>

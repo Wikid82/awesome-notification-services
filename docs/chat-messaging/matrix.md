@@ -3,7 +3,7 @@ title: "Matrix"
 description: "Open standard for decentralized, interoperable real-time communication."
 url: "https://matrix.org/"
 docs_url: "https://spec.matrix.org/latest/client-server-api/"
-self_hosted: optional
+hosting: hybrid
 auth: "Access Token"
 license: "Apache-2.0"
 tags:

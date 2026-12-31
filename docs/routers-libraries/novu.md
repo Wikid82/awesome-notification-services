@@ -3,7 +3,7 @@ title: "Novu"
 description: "Open-source notification infrastructure for multi-channel messaging."
 url: "https://novu.co/"
 docs_url: "https://docs.novu.co/"
-self_hosted: optional
+hosting: hybrid
 auth: "API Token"
 license: "MIT"
 tags:

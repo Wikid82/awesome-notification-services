@@ -3,7 +3,7 @@ title: "Pushbullet"
 description: "Service for sharing notifications and files between devices."
 url: "https://www.pushbullet.com/"
 docs_url: "https://docs.pushbullet.com/"
-self_hosted: false
+hosting: hosted
 auth: "API Token"
 license: "Proprietary"
 tags:
