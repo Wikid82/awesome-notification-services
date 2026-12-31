@@ -3,7 +3,7 @@ title: "Simplepush"
 description: "Hosted push service with a minimal HTTP API for Android and iOS."
 url: "https://simplepush.io/"
 docs_url: "https://simplepush.io/api"
-self_hosted: false
+hosting: hosted
 auth: "Device Key"
 license: "Proprietary"
 tags:

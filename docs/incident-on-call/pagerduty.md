@@ -3,7 +3,7 @@ title: "PagerDuty"
 description: "Incident response platform with on-call scheduling and escalations."
 url: "https://www.pagerduty.com/"
 docs_url: "https://developer.pagerduty.com/docs/events-api-v2-overview"
-self_hosted: false
+hosting: hosted
 auth: "Integration Key / API Token"
 license: "Proprietary"
 tags:

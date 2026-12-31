@@ -3,7 +3,7 @@ title: "ntfy"
 description: "Simple HTTP-based pub-sub notification service."
 url: "https://ntfy.sh/"
 docs_url: "https://docs.ntfy.sh/publish/"
-self_hosted: true
+hosting: self-hosted
 auth: "None / Access Token"
 license: "Apache-2.0 OR GPL-2.0-only"
 tags:

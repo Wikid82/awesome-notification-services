@@ -3,7 +3,7 @@ title: "Gorush"
 description: "Push notification server for APNs and Firebase Cloud Messaging."
 url: "https://github.com/appleboy/gorush"
 docs_url: "https://github.com/appleboy/gorush#features"
-self_hosted: true
+hosting: self-hosted
 auth: "None / Provider Credentials"
 license: "MIT"
 tags:

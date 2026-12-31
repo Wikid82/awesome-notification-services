@@ -6,7 +6,7 @@
 
 - **Service name & URL:**
 - **Category:** <!-- self-hosted-push / chat-messaging / hosted-push / email-gateways / sms-voice / protocols-brokers / incident-on-call / routers-libraries -->
-- **Self-hostable?** <!-- Yes / No / Optional -->
+- **Hosting / type:** <!-- self-hosted / hybrid / hosted / library / protocol (or [type, library]) -->
 - **Link to API or webhook documentation:**
 - **Auth method:** <!-- Webhook URL, API Token, SMTP, Bot Token, etc. -->
 - **Maintainer affiliation disclosure:** <!-- Do you work on or get paid by this service? Write "None" if not. -->

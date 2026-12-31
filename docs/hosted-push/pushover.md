@@ -3,7 +3,7 @@ title: "Pushover"
 description: "Hosted push notification service for Android, iOS and desktop."
 url: "https://pushover.net/"
 docs_url: "https://pushover.net/api"
-self_hosted: false
+hosting: hosted
 auth: "API Token"
 license: "Proprietary"
 tags:

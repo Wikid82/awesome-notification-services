@@ -9,12 +9,21 @@
   --ans-sky-soft: #f0f9ff;
   --ans-sky-border: #bae6fd;
   --ans-sky-fg: #075985;
-  --ans-mint-soft: #ecfdf5;
-  --ans-mint-border: #a7f3d0;
-  --ans-mint-fg: #065f46;
-  --ans-opt-soft: #fffbeb;
-  --ans-opt-border: #fde68a;
+  --ans-mint-soft: #0f766e;
+  --ans-mint-border: #0f766e;
+  --ans-mint-fg: #ffffff;
+  --ans-opt-soft: #fef3c7;
+  --ans-opt-border: #f59e0b;
   --ans-opt-fg: #92400e;
+  --ans-hosted-soft: #f8fafc;
+  --ans-hosted-border: #cbd5e1;
+  --ans-hosted-fg: #475569;
+  --ans-lib-soft: #e0f2fe;
+  --ans-lib-border: #7dd3fc;
+  --ans-lib-fg: #075985;
+  --ans-proto-soft: #f5f3ff;
+  --ans-proto-border: #c4b5fd;
+  --ans-proto-fg: #5b21b6;
   --ans-surface: #ffffff;
   --ans-surface-alt: #f8fafc;
   --ans-border: #e2e8f0;
@@ -87,12 +96,21 @@
   --ans-sky-soft: #162c42;
   --ans-sky-border: rgba(98, 196, 238, 0.3);
   --ans-sky-fg: #7dd3fc;
-  --ans-mint-soft: #152e34;
-  --ans-mint-border: rgba(72, 195, 194, 0.34);
-  --ans-mint-fg: #5eead4;
-  --ans-opt-soft: #2b2418;
-  --ans-opt-border: rgba(245, 176, 56, 0.34);
+  --ans-mint-soft: #2dd4bf;
+  --ans-mint-border: #2dd4bf;
+  --ans-mint-fg: #06201f;
+  --ans-opt-soft: rgba(245, 176, 56, 0.18);
+  --ans-opt-border: rgba(245, 176, 56, 0.52);
   --ans-opt-fg: #fbbf24;
+  --ans-hosted-soft: rgba(148, 174, 214, 0.04);
+  --ans-hosted-border: #26344d;
+  --ans-hosted-fg: #90a3be;
+  --ans-lib-soft: rgba(98, 196, 238, 0.14);
+  --ans-lib-border: rgba(98, 196, 238, 0.36);
+  --ans-lib-fg: #7dd3fc;
+  --ans-proto-soft: rgba(167, 139, 250, 0.12);
+  --ans-proto-border: rgba(167, 139, 250, 0.34);
+  --ans-proto-fg: #c4b5fd;
   --ans-surface: #162033;
   --ans-surface-alt: #1b273d;
   --ans-border: #26344d;
@@ -188,24 +206,29 @@
   margin-top: 2rem;
 }
 
-/* Banner frame (matches native 1600x686 aspect ratio with zero crop) */
+/* Compact banner frame — uncropped with feathered edges into matching navy bar */
 .ans-hero-banner {
   width: 100%;
-  margin: 0 0 1.25rem;
+  height: clamp(120px, 18vw, 185px);
+  margin: 0 0 1.15rem;
   border-radius: var(--ans-radius);
   overflow: hidden;
   border: 1px solid var(--ans-border);
-  background: #12182b;
+  background: linear-gradient(90deg, #12192c 0%, #192437 50%, #253648 100%);
   box-shadow: var(--ans-shadow);
-  aspect-ratio: 1600 / 686;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ans-hero-banner img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
   display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 [data-md-color-scheme="default"] .ans-hero-banner {
@@ -308,8 +331,13 @@
 }
 
 .ans-cat-icon--mint {
-  background: var(--ans-mint-soft);
-  color: var(--ans-mint-fg);
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+}
+
+[data-md-color-scheme="slate"] .ans-cat-icon--mint {
+  background: rgba(45, 212, 191, 0.14);
+  color: #2dd4bf;
 }
 
 .ans-cat-icon svg,
@@ -627,6 +655,17 @@
 }
 
 /* Status badges */
+.ans-badge-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.ans-service-facts .ans-badge-group {
+  justify-content: flex-start;
+}
+
 .ans-badge {
   display: inline-flex;
   align-items: center;
@@ -644,18 +683,34 @@
   background: var(--ans-mint-soft);
   color: var(--ans-mint-fg);
   border-color: var(--ans-mint-border);
+  font-weight: 700;
 }
 
-.ans-badge--optional {
+.ans-badge--optional,
+.ans-badge--hybrid {
   background: var(--ans-opt-soft);
   color: var(--ans-opt-fg);
   border-color: var(--ans-opt-border);
 }
 
+.ans-badge--library {
+  background: var(--ans-lib-soft);
+  color: var(--ans-lib-fg);
+  border-color: var(--ans-lib-border);
+}
+
+.ans-badge--protocol {
+  background: var(--ans-proto-soft);
+  color: var(--ans-proto-fg);
+  border-color: var(--ans-proto-border);
+  border-style: dashed;
+}
+
 .ans-badge--hosted {
-  background: var(--ans-sky-soft);
-  color: var(--ans-sky-fg);
-  border-color: var(--ans-sky-border);
+  background: var(--ans-hosted-soft);
+  color: var(--ans-hosted-fg);
+  border-color: var(--ans-hosted-border);
+  font-weight: 500;
 }
 
 .ans-badge-dot {
@@ -743,8 +798,13 @@
 }
 
 .ans-cat-header-icon--mint {
-  background: var(--ans-mint-soft);
-  color: var(--ans-mint-fg);
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+}
+
+[data-md-color-scheme="slate"] .ans-cat-header-icon--mint {
+  background: rgba(45, 212, 191, 0.14);
+  color: #2dd4bf;
 }
 
 .ans-cat-header-icon svg {
@@ -911,6 +971,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 0.65rem;
+  }
+
+  .ans-badge-group {
+    justify-content: flex-start;
   }
 
   .ans-auth-text {

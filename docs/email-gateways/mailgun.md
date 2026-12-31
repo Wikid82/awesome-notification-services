@@ -3,7 +3,7 @@ title: "Mailgun"
 description: "Email delivery API with sending, receiving and tracking features."
 url: "https://www.mailgun.com/"
 docs_url: "https://documentation.mailgun.com/"
-self_hosted: false
+hosting: hosted
 auth: "API Token / SMTP"
 license: "Proprietary"
 tags:

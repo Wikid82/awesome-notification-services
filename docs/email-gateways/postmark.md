@@ -3,7 +3,7 @@ title: "Postmark"
 description: "Transactional email service focused on delivery speed."
 url: "https://postmarkapp.com/"
 docs_url: "https://postmarkapp.com/developer"
-self_hosted: false
+hosting: hosted
 auth: "API Token / SMTP"
 license: "Proprietary"
 tags:

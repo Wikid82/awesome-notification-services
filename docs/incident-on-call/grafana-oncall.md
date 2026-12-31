@@ -3,7 +3,7 @@ title: "Grafana OnCall"
 description: "On-call scheduling and escalation, now part of Grafana Cloud IRM."
 url: "https://grafana.com/products/cloud/irm/"
 docs_url: "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/"
-self_hosted: false
+hosting: hosted
 auth: "Webhook URL / API Token"
 license: "Proprietary"
 tags:

@@ -3,7 +3,7 @@ title: "Shoutrrr"
 description: "Go library and CLI for sending notifications through service URLs."
 url: "https://github.com/containrrr/shoutrrr"
 docs_url: "https://containrrr.dev/shoutrrr/"
-self_hosted: true
+hosting: library
 auth: "Service URL"
 license: "MIT"
 tags:

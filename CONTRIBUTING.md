@@ -36,7 +36,7 @@ title: "Service Name"
 description: "One-sentence neutral summary under 100 characters."
 url: "https://example.com/"
 docs_url: "https://example.com/docs/api"
-self_hosted: false # true | false | optional
+hosting: hosted # self-hosted | hybrid | hosted | library | protocol (or [type, library])
 auth: "API Token" # e.g. Webhook URL, API Token, SMTP, Bot Token
 license: "Proprietary" # SPDX identifier or Proprietary
 tags:
@@ -65,7 +65,9 @@ How requests are authenticated and how to integrate.
 
 ## Guidelines
 
-- `description` must be **under 100 characters and end with a period**.
+- `hosting` must be one of `self-hosted`, `hybrid`, `hosted`, `library` or `protocol`. A
+  two-item list is only allowed when one of the values is `library` (for example,
+  `[self-hosted, library]` for a library that also ships a self-hosted server).
 - Use objective language. Avoid marketing phrases such as "best", "leading" or "powerful".
 - Use verified `https://` URLs pointing at the official site and official API or webhook docs.
 - Include only services that are actively usable. Mention the project status if it is

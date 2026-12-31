@@ -3,7 +3,7 @@ title: "Slack"
 description: "Workplace messaging platform with incoming webhooks and a Web API."
 url: "https://slack.com/"
 docs_url: "https://api.slack.com/messaging/webhooks"
-self_hosted: false
+hosting: hosted
 auth: "Webhook URL / Bot Token"
 license: "Proprietary"
 tags:
