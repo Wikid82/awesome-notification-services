@@ -24,3 +24,338 @@
     <meta name="keywords" content="{{ page.meta.tags | join(', ') | e }}">
   {% endif %}
 {% endblock %}
+
+{% macro cat_icon(slug) -%}
+  {%- if "chat-messaging" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  {%- elif "email-gateways" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+  {%- elif "hosted-push" in slug and "self-hosted" not in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+  {%- elif "self-hosted-push" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+  {%- elif "incident-on-call" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.929 4.929l.707.707"/></svg>
+  {%- elif "protocols-brokers" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>
+  {%- elif "routers-libraries" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+  {%- elif "sms-voice" in slug -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  {%- else -%}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro cat_icon_tone(slug) -%}
+  {%- if "chat-messaging" in slug or "email-gateways" in slug or "sms-voice" in slug -%}
+    ans-cat-icon--sky
+  {%- elif "self-hosted-push" in slug or "protocols-brokers" in slug -%}
+    ans-cat-icon--mint
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro hosting_badge(sh) -%}
+  {%- if sh == "optional" -%}
+    <span class="ans-badge ans-badge--optional" title="Hosted or self-hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Hybrid</span>
+  {%- elif sh -%}
+    <span class="ans-badge ans-badge--self-hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Self-hosted</span>
+  {%- else -%}
+    <span class="ans-badge ans-badge--hosted"><span class="ans-badge-dot" aria-hidden="true"></span>Hosted</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro hosting_key(sh) -%}
+  {%- if sh == "optional" -%}optional{%- elif sh -%}self-hosted{%- else -%}hosted{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+  {% set cur_url = page.url | default("") %}
+  {% set is_home = cur_url in ["", "/", "index.html"] %}
+
+  {# Locate matching category section when viewing a category index page. #}
+  {% set ns = namespace(cat=none, total_svcs=0, total_cats=0, self_hosted=0, optional=0, hosted=0) %}
+  {% for section in nav.items %}
+    {% if section.children %}
+      {% set ns.total_cats = ns.total_cats + 1 %}
+      {% for child in section.children %}
+        {% if child.is_index and child.url == cur_url and not is_home %}
+          {% set ns.cat = section %}
+        {% elif not child.is_index %}
+          {% set ns.total_svcs = ns.total_svcs + 1 %}
+          {% set sh = child.meta.self_hosted if child.meta else false %}
+          {% if sh == "optional" %}
+            {% set ns.optional = ns.optional + 1 %}
+          {% elif sh %}
+            {% set ns.self_hosted = ns.self_hosted + 1 %}
+          {% else %}
+            {% set ns.hosted = ns.hosted + 1 %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+    {% if is_home %}
+    <div class="ans-home">
+      <div class="ans-hero-banner">
+        <img src="{{ 'assets/banner-image.webp' | url }}" alt="{{ config.site_name }}" width="1600" height="686">
+      </div>
+      {% include "partials/actions.html" %}
+      <h1 id="awesome-notification-services">{{ config.site_name }}</h1>
+      <p class="ans-home-intro">
+        A curated, community-driven list of notification and alerting services. Each entry is a short,
+        neutral reference page covering what it does, how it authenticates, and where to find its API
+        or webhook documentation.
+      </p>
+
+      <div class="ans-stats" aria-label="Directory summary">
+        <span class="ans-stat"><strong>{{ ns.total_svcs }}</strong> services</span>
+        <span class="ans-stat"><strong>{{ ns.total_cats }}</strong> categories</span>
+        <span class="ans-stat"><strong>{{ ns.self_hosted }}</strong> self-hosted</span>
+        <span class="ans-stat" title="Hosted or self-hosted"><strong>{{ ns.optional }}</strong> hybrid</span>
+        <a class="ans-stat-link" href="#directory">Jump to list &darr;</a>
+      </div>
+
+      <h2 id="categories">Categories</h2>
+      <div class="ans-cat-grid">
+        {% for section in nav.items %}
+          {% if section.children %}
+            {% set cns = namespace(idx_url="", desc="", count=0) %}
+            {% for child in section.children %}
+              {% if child.is_index %}
+                {% set cns.idx_url = child.url %}
+                {% set cns.desc = child.meta.description | default("") if child.meta else "" %}
+              {% else %}
+                {% set cns.count = cns.count + 1 %}
+              {% endif %}
+            {% endfor %}
+            <div class="ans-cat-card">
+              <div class="ans-cat-icon {{ cat_icon_tone(cns.idx_url) | trim }}">
+                {{ cat_icon(cns.idx_url) }}
+              </div>
+              <div class="ans-cat-body">
+                <div class="ans-cat-top">
+                  <a class="ans-cat-title" href="{{ cns.idx_url | url }}">{{ section.title | e }}</a>
+                  {% if cns.count == 0 %}
+                    <span class="ans-count-pill ans-count-pill--empty">Soon</span>
+                  {% else %}
+                    <span class="ans-count-pill">{{ cns.count }}</span>
+                  {% endif %}
+                </div>
+                {% if cns.desc %}
+                  <p class="ans-cat-desc">{{ cns.desc | e }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <h2 id="directory">All Services</h2>
+      <div data-ans-directory>
+        <div class="ans-toolbar">
+          <div class="ans-search-wrap">
+            <svg class="ans-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="ans-search-input" type="search" data-ans-search placeholder="Filter by name, tag, license or auth..." aria-label="Filter services">
+          </div>
+          <select class="ans-select" data-ans-category aria-label="Filter by category">
+            <option value="all">All categories</option>
+            {% for section in nav.items %}
+              {% if section.children %}
+                {% set cns = namespace(idx_url="", count=0) %}
+                {% for child in section.children %}
+                  {% if child.is_index %}
+                    {% set cns.idx_url = child.url %}
+                  {% else %}
+                    {% set cns.count = cns.count + 1 %}
+                  {% endif %}
+                {% endfor %}
+                {% if cns.count > 0 %}
+                  <option value="{{ cns.idx_url | e }}">{{ section.title | e }} ({{ cns.count }})</option>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </select>
+          <div class="ans-chips" role="group" aria-label="Filter by hosting type">
+            <button type="button" class="ans-chip is-active" data-ans-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="ans-chip" data-ans-filter="self-hosted" aria-pressed="false">Self-hosted</button>
+            <button type="button" class="ans-chip" data-ans-filter="optional" aria-pressed="false" title="Hosted or self-hosted">Hybrid</button>
+            <button type="button" class="ans-chip" data-ans-filter="hosted" aria-pressed="false">Hosted</button>
+          </div>
+          <span class="ans-result-count" data-ans-count aria-live="polite">{{ ns.total_svcs }} services</span>
+        </div>
+
+        <ul class="ans-dir-list" data-ans-list>
+          {% for section in nav.items %}
+            {% if section.children %}
+              {% set cns = namespace(idx_url="") %}
+              {% for child in section.children %}
+                {% if child.is_index %}
+                  {% set cns.idx_url = child.url %}
+                {% endif %}
+              {% endfor %}
+              {% for child in section.children %}
+                {% if not child.is_index %}
+                  {% set m = child.meta if child.meta else {} %}
+                  {% set sh_key = hosting_key(m.self_hosted) | trim %}
+                  {% set sh_search = "hybrid self-hosted hosted optional" if sh_key == "optional" else sh_key %}
+                  {% set search_blob = (m.title | default(child.title) ~ " " ~ m.description | default("") ~ " " ~ section.title ~ " " ~ sh_search ~ " " ~ m.license | default("") ~ " " ~ m.auth | default("") ~ " " ~ (m.tags | default([]) | join(" "))) | lower %}
+                  <li class="ans-dir-item" data-title="{{ (m.title | default(child.title)) | e }}" data-category="{{ cns.idx_url | e }}" data-hosting="{{ sh_key }}" data-search="{{ search_blob | e }}">
+                    <div class="ans-dir-main">
+                      <div class="ans-dir-heading">
+                        <a class="ans-dir-link" href="{{ child.url | url }}">{{ (m.title | default(child.title)) | e }}</a>
+                        <span class="ans-dir-cat">{{ section.title | e }}</span>
+                      </div>
+                      {% if m.description %}
+                        <p class="ans-dir-desc">{{ m.description | e }}</p>
+                      {% endif %}
+                    </div>
+                    <div class="ans-dir-meta">
+                      {{ hosting_badge(m.self_hosted) }}
+                      {% if m.license %}
+                        <span class="ans-license-text">{{ m.license | e }}</span>
+                      {% endif %}
+                    </div>
+                    <svg class="ans-dir-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <div class="ans-empty" data-ans-empty hidden>
+          <strong>No matching services</strong>
+          <p>Try a broader keyword or clear the active category and hosting filters.</p>
+          <button type="button" class="ans-reset-btn" data-ans-reset>Reset filters</button>
+        </div>
+      </div>
+
+      <div class="ans-contribute-note">
+        <span><strong>Know a service that belongs here?</strong> Entries are neutral, alphabetical and open to pull requests.</span>
+        <a href="{{ config.repo_url }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Read CONTRIBUTING.md &rarr;</a>
+      </div>
+    </div>
+
+  {% elif ns.cat %}
+    {% include "partials/actions.html" %}
+    {% set cns = namespace(count=0) %}
+    {% for child in ns.cat.children %}
+      {% if not child.is_index %}
+        {% set cns.count = cns.count + 1 %}
+      {% endif %}
+    {% endfor %}
+    <div class="ans-cat">
+      <div class="ans-cat-header">
+        <div class="ans-cat-header-icon {{ cat_icon_tone(cur_url) | trim | replace('ans-cat-icon--', 'ans-cat-header-icon--') }}">
+          {{ cat_icon(cur_url) }}
+        </div>
+        <div>
+          <div class="ans-cat-header-meta">
+            <h1>{{ page.title | e }}</h1>
+            {% if cns.count == 0 %}
+              <span class="ans-count-pill ans-count-pill--empty">No entries yet</span>
+            {% elif cns.count == 1 %}
+              <span class="ans-count-pill">1 service</span>
+            {% else %}
+              <span class="ans-count-pill">{{ cns.count }} services</span>
+            {% endif %}
+          </div>
+          {% if page.meta and page.meta.description %}
+            <p class="ans-cat-subtitle">{{ page.meta.description | e }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if cns.count > 0 %}
+        <ul class="ans-dir-list">
+          {% for child in ns.cat.children %}
+            {% if not child.is_index %}
+              {% set m = child.meta if child.meta else {} %}
+              <li class="ans-dir-item">
+                <div class="ans-dir-main">
+                  <div class="ans-dir-heading">
+                    <a class="ans-dir-link" href="{{ child.url | url }}">{{ (m.title | default(child.title)) | e }}</a>
+                  </div>
+                  {% if m.description %}
+                    <p class="ans-dir-desc">{{ m.description | e }}</p>
+                  {% endif %}
+                  {% if m.tags %}
+                    <div class="ans-dir-tags">
+                      {% for tag in m.tags[:4] %}
+                        <span class="ans-tag">{{ tag | e }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="ans-dir-meta">
+                  {{ hosting_badge(m.self_hosted) }}
+                  {% if m.license %}
+                    <span class="ans-license-text">{{ m.license | e }}</span>
+                  {% endif %}
+                  {% if m.auth %}
+                    <span class="ans-auth-text">{{ m.auth | e }}</span>
+                  {% endif %}
+                </div>
+                <svg class="ans-dir-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="ans-empty">
+          <strong>No services documented here yet</strong>
+          <p>This category is open for contributions — add the first entry via pull request.</p>
+          <a class="ans-btn" href="{{ config.repo_url }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">How to contribute &rarr;</a>
+        </div>
+      {% endif %}
+    </div>
+
+  {% elif page.meta and page.meta.docs_url %}
+    {% include "partials/actions.html" %}
+    {% set sh = page.meta.self_hosted %}
+    {% set card_html %}
+      <div class="ans-service-card">
+        <div class="ans-service-facts">
+          <div>
+            <span class="ans-fact-label">Hosting</span>
+            {{ hosting_badge(sh) }}
+          </div>
+          <div>
+            <span class="ans-fact-label">Authentication</span>
+            <span class="ans-fact-value">{{ page.meta.auth | e }}</span>
+          </div>
+          <div>
+            <span class="ans-fact-label">License</span>
+            <span class="ans-fact-value ans-fact-value--mono">{{ page.meta.license | e }}</span>
+          </div>
+        </div>
+        <div class="ans-service-footer">
+          <div class="ans-service-actions">
+            {% if page.meta.url %}
+              <a class="ans-btn ans-btn--primary" href="{{ page.meta.url | e }}" target="_blank" rel="noopener noreferrer">Official site &#8599;</a>
+            {% endif %}
+            <a class="ans-btn" href="{{ page.meta.docs_url | e }}" target="_blank" rel="noopener noreferrer">API / docs &#8599;</a>
+          </div>
+          {% if page.meta.tags %}
+            <div class="ans-service-tags" aria-label="Tags">
+              {% for tag in page.meta.tags %}
+                <span class="ans-tag">{{ tag | e }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endset %}
+    {% if "</h1>" in page.content %}
+      {{ page.content | replace("</h1>", "</h1>" ~ card_html) | safe }}
+    {% else %}
+      {{ card_html | safe }}
+      {{ page.content | safe }}
+    {% endif %}
+
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

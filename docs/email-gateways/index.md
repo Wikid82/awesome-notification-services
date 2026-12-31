@@ -1,5 +1,6 @@
 ---
 title: "Email & Transactional Mail"
+description: "Delivery gateways and APIs for transactional email."
 ---
 
 # Email & Transactional Mail

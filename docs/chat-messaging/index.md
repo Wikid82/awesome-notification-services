@@ -1,5 +1,6 @@
 ---
 title: "Chat & Messaging Platforms"
+description: "Team chat and messaging platforms that accept webhooks or bot messages."
 ---
 
 # Chat & Messaging Platforms
