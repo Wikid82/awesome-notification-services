@@ -20,12 +20,18 @@ nav = [
     { "Telegram" = "chat-messaging/telegram.md" },
     { "Zulip" = "chat-messaging/zulip.md" },
   ] },
-  { "Email & SMS Gateways" = [
-    "email-sms/index.md",
-    { "Mailgun" = "email-sms/mailgun.md" },
-    { "Postmark" = "email-sms/postmark.md" },
-    { "Resend" = "email-sms/resend.md" },
-    { "Twilio" = "email-sms/twilio.md" },
+  { "Email & Transactional Mail" = [
+    "email-gateways/index.md",
+    { "Mailgun" = "email-gateways/mailgun.md" },
+    { "Postmark" = "email-gateways/postmark.md" },
+    { "Resend" = "email-gateways/resend.md" },
+  ] },
+  { "Hosted Push Services & Apps" = [
+    "hosted-push/index.md",
+    { "Bark" = "hosted-push/bark.md" },
+    { "Pushbullet" = "hosted-push/pushbullet.md" },
+    { "Pushover" = "hosted-push/pushover.md" },
+    { "Simplepush" = "hosted-push/simplepush.md" },
   ] },
   { "Incident & On-Call Management" = [
     "incident-on-call/index.md",
@@ -33,12 +39,8 @@ nav = [
     { "PagerDuty" = "incident-on-call/pagerduty.md" },
     { "Uptime Kuma" = "incident-on-call/uptime-kuma.md" },
   ] },
-  { "Mobile Push Apps" = [
-    "mobile-push/index.md",
-    { "Bark" = "mobile-push/bark.md" },
-    { "Pushbullet" = "mobile-push/pushbullet.md" },
-    { "Pushover" = "mobile-push/pushover.md" },
-    { "Simplepush" = "mobile-push/simplepush.md" },
+  { "Protocols & Message Brokers" = [
+    "protocols-brokers/index.md",
   ] },
   { "Notification Routers & Libraries" = [
     "routers-libraries/index.md",
@@ -53,6 +55,10 @@ nav = [
     { "Gotify" = "self-hosted-push/gotify.md" },
     { "ntfy" = "self-hosted-push/ntfy.md" },
     { "UnifiedPush" = "self-hosted-push/unifiedpush.md" },
+  ] },
+  { "SMS, Voice & Telephony Gateways" = [
+    "sms-voice/index.md",
+    { "Twilio" = "sms-voice/twilio.md" },
   ] },
 ]
 # nav:end

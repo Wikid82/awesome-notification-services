@@ -17,8 +17,10 @@ Use the search box to find services by name, feature or tag.
 
 - [Self-Hosted Push & Alerting](self-hosted-push/index.md) - Push and alerting servers you can run on your own infrastructure.
 - [Chat & Messaging Platforms](chat-messaging/index.md) - Team chat and messaging platforms that accept webhooks or bot messages.
-- [Mobile Push Apps](mobile-push/index.md) - Apps and services that deliver push notifications to phones.
-- [Email & SMS Gateways](email-sms/index.md) - Delivery gateways for transactional email and SMS.
+- [Hosted Push Services & Apps](hosted-push/index.md) - Hosted push APIs and apps for iOS, Android, web and desktop.
+- [Email & Transactional Mail](email-gateways/index.md) - Delivery gateways and APIs for transactional email.
+- [SMS, Voice & Telephony Gateways](sms-voice/index.md) - Gateways and APIs for sending SMS and placing voice calls.
+- [Protocols & Message Brokers](protocols-brokers/index.md) - Protocol-level alerting targets such as MQTT, AMQP and Syslog.
 - [Incident & On-Call Management](incident-on-call/index.md) - Tools for incident response, escalation and on-call scheduling.
 - [Notification Routers & Libraries](routers-libraries/index.md) - Libraries and routers that fan out to many notification services.
 

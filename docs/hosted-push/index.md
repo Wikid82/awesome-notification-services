@@ -1,10 +1,10 @@
 ---
-title: "Mobile Push Apps"
+title: "Hosted Push Services & Apps"
 ---
 
-# Mobile Push Apps
+# Hosted Push Services & Apps
 
-Apps and services that deliver push notifications to phones.
+Hosted push APIs and apps that deliver notifications to iOS, Android, web and desktop.
 
 <!-- services:start -->
 - [Bark](bark.md) - iOS app that pushes notifications through a simple URL-based API.

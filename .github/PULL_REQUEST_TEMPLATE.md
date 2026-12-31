@@ -5,7 +5,7 @@
 ## Service details
 
 - **Service name & URL:**
-- **Category:** <!-- self-hosted-push / chat-messaging / mobile-push / email-sms / incident-on-call / routers-libraries -->
+- **Category:** <!-- self-hosted-push / chat-messaging / hosted-push / email-gateways / sms-voice / protocols-brokers / incident-on-call / routers-libraries -->
 - **Self-hostable?** <!-- Yes / No / Optional -->
 - **Link to API or webhook documentation:**
 - **Auth method:** <!-- Webhook URL, API Token, SMTP, Bot Token, etc. -->
