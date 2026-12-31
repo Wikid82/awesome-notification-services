@@ -1,4 +1,4 @@
-![Awesome Notification Services](docs/assets/banner-image.jpeg)
+![Awesome Notification Services](docs/assets/banner-image.webp)
 
 # Awesome Notification Services
 

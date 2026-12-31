@@ -2,7 +2,7 @@
 title: Awesome Notification Services
 ---
 
-![Awesome Notification Services](assets/banner-image.jpeg)
+![Awesome Notification Services](assets/banner-image.webp)
 
 # Awesome Notification Services
 
