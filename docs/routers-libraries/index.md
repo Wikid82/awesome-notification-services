@@ -1,5 +1,6 @@
 ---
 title: "Notification Routers & Libraries"
+description: "Libraries and routers that fan out to many notification services."
 ---
 
 # Notification Routers & Libraries

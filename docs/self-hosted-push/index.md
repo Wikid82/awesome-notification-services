@@ -1,5 +1,6 @@
 ---
 title: "Self-Hosted Push & Alerting"
+description: "Push and alerting servers you can run on your own infrastructure."
 ---
 
 # Self-Hosted Push & Alerting

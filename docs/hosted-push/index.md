@@ -1,5 +1,6 @@
 ---
 title: "Hosted Push Services & Apps"
+description: "Hosted push APIs and apps that deliver notifications to iOS, Android, web and desktop."
 ---
 
 # Hosted Push Services & Apps

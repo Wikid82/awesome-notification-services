@@ -1,5 +1,6 @@
 ---
 title: "SMS, Voice & Telephony Gateways"
+description: "Gateways and APIs for sending SMS and placing voice calls."
 ---
 
 # SMS, Voice & Telephony Gateways
