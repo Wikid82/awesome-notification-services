@@ -1,10 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "dependencyDashboard": {
-    "enabled": true,
-    "title": "Dependency Dashboard"
-  },
+  "dependencyDashboard": true,
+  "pinDigests": true,
   "prCreation": "immediate",
   "automerge": false,
   "assignees": ["Wikid82"],
