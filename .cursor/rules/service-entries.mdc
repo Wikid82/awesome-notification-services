@@ -1,0 +1,14 @@
+---
+description: Rules for creating or editing notification service pages under docs/
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+Follow `AGENTS.md` at the repository root. When editing or adding a service entry:
+
+- Use a lowercase hyphenated filename inside one of the 8 existing category folders (never `email-sms/` or `mobile-push/`).
+- Required frontmatter: `title`, `description` (< 100 chars, ending with `.`), `url` (`https://`), `docs_url` (`https://`), `hosting`, `auth`, `license`, `tags`.
+- `hosting` must be one of `self-hosted`, `hybrid`, `hosted`, `library`, `protocol` — or a two-item list of distinct values only when one is `library` (e.g. `[self-hosted, library]`).
+- Required sections: `## Key features`, `## Authentication and integration`, `## Links`.
+- Keep tone neutral and factual; do not add raw HTML other than `<br>`.
+- Never edit `<!-- services:start -->` ... `<!-- services:end -->` or `# nav:start` ... `# nav:end` by hand. Run `python scripts/generate_readme.py` and `python scripts/validate.py`.
