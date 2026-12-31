@@ -35,6 +35,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 ### [Hosted Push Services & Apps](docs/hosted-push/index.md)
 
 - [Bark](docs/hosted-push/bark.md) - iOS app that pushes notifications through a simple URL-based API.
+- [Pinglet](docs/hosted-push/pinglet.md) - Hosted push service that turns HTTP requests into native iOS and Android alerts.
 - [Pushbullet](docs/hosted-push/pushbullet.md) - Service for sharing notifications and files between devices.
 - [Pushover](docs/hosted-push/pushover.md) - Hosted push notification service for Android, iOS and desktop.
 - [Simplepush](docs/hosted-push/simplepush.md) - Hosted push service with a minimal HTTP API for Android and iOS.
