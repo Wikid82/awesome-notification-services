@@ -1,12 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Dependency Dashboard"
+  },
   "prCreation": "immediate",
   "automerge": false,
   "assignees": ["Wikid82"],
   "assignAutomerge": false,
-  "dependencyDashboardTitle": "Dependency Dashboard",
   "timezone": "America/New_York",
   "enabledManagers": ["github-actions", "pip_requirements"],
   "packageRules": [
