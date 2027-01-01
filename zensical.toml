@@ -36,6 +36,7 @@ nav = [
     { "Pushbullet" = "hosted-push/pushbullet.md" },
     { "Pushover" = "hosted-push/pushover.md" },
     { "Simplepush" = "hosted-push/simplepush.md" },
+    { "Trigv" = "hosted-push/trigv.md" },
   ] },
   { "Incident & On-Call Management" = [
     "incident-on-call/index.md",

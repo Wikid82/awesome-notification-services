@@ -39,6 +39,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Pushbullet](docs/hosted-push/pushbullet.md) - Service for sharing notifications and files between devices.
 - [Pushover](docs/hosted-push/pushover.md) - Hosted push notification service for Android, iOS and desktop.
 - [Simplepush](docs/hosted-push/simplepush.md) - Hosted push service with a minimal HTTP API for Android and iOS.
+- [Trigv](docs/hosted-push/trigv.md) - Hosted push alert service sending events to iOS and Android via HTTP API.
 
 ### [Incident & On-Call Management](docs/incident-on-call/index.md)
 
