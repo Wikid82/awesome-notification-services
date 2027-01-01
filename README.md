@@ -48,6 +48,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### [Protocols & Message Brokers](docs/protocols-brokers/index.md)
 
+- [HTTP / Webhook](docs/protocols-brokers/http-webhook.md) - Generic HTTP requests and webhooks supporting JSON, form, XML or plain text.
 - [WebPush (VAPID)](docs/protocols-brokers/webpush.md) - Open HTTP standard for encrypted push notifications to browsers and apps.
 
 ### [Notification Routers & Libraries](docs/routers-libraries/index.md)

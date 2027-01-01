@@ -45,6 +45,7 @@ nav = [
   ] },
   { "Protocols & Message Brokers" = [
     "protocols-brokers/index.md",
+    { "HTTP / Webhook" = "protocols-brokers/http-webhook.md" },
     { "WebPush (VAPID)" = "protocols-brokers/webpush.md" },
   ] },
   { "Notification Routers & Libraries" = [

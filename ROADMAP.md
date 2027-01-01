@@ -138,6 +138,7 @@ Protocols & Message Brokers (docs/protocols-brokers/)
 [ ] AMQP
 [ ] APRS
 [ ] DAPNET / Hampager
+[x] HTTP / Webhook
 [ ] MQTT
 [ ] SMPP (Short Message Peer-to-Peer)
 [ ] Syslog / Remote Syslog
