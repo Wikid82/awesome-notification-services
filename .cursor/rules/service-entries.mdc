@@ -11,4 +11,4 @@ Follow `AGENTS.md` at the repository root. When editing or adding a service entr
 - `hosting` must be one of `self-hosted`, `hybrid`, `hosted`, `library`, `protocol` — or a two-item list of distinct values only when one is `library` (e.g. `[self-hosted, library]`).
 - Required sections: `## Key features`, `## Authentication and integration`, `## Links`.
 - Keep tone neutral and factual; do not add raw HTML other than `<br>`.
-- Never edit `<!-- services:start -->` ... `<!-- services:end -->` or `# nav:start` ... `# nav:end` by hand. Run `python scripts/generate_readme.py` and `python scripts/validate.py`.
+- Do not edit or commit `README.md`, `docs/*/index.md`, or `zensical.toml` (`<!-- services:start -->` / `# nav:start` blocks) — GitHub Actions regenerates them automatically on merge to `main`. Run `python scripts/validate.py` before opening a PR.

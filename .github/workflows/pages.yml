@@ -25,6 +25,8 @@ jobs:
           python-version: "3.x"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Regenerate service lists and nav
+        run: python scripts/generate_readme.py
       - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:

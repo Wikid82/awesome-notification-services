@@ -17,4 +17,4 @@
 - [ ] All frontmatter fields are filled in and the standard sections are present
 - [ ] Description is under 100 characters and ends with a period
 - [ ] Tone is neutral and factual, and links are official and working
-- [ ] Ran `python scripts/validate.py` and `python scripts/generate_readme.py`
+- [ ] Ran `python scripts/validate.py` (leave generated files `README.md`, `docs/*/index.md`, and `zensical.toml` untouched — CI updates them on merge)
