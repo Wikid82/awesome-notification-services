@@ -100,7 +100,7 @@ Hosted Push Services & Apps (docs/hosted-push/)
 [x] Simplepush
 [ ] SpugPush
 [ ] Techulus Push
-[ ] Trigv
+[x] Trigv
 [ ] WirePusher
 [ ] WPUSH
 [ ] WxPusher
