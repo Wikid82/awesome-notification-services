@@ -12,21 +12,25 @@ someone evaluating notification and alerting services.
 2. **Create one file** named after the service, using a lowercase hyphenated slug, for
    example `docs/self-hosted-push/ntfy.md`.
 3. **Copy the template** below and fill in every field.
-4. **Run the scripts** to validate your page and refresh the indexes:
+4. **Run the validator** to check your page locally:
 
    ```sh
    pip install -r requirements.txt
    python scripts/validate.py
-   python scripts/generate_readme.py
    ```
+
+   Do **not** edit `README.md`, `docs/<category>/index.md`, or the `nav` block in
+   `zensical.toml` in your PR — CI regenerates them automatically when your PR merges to
+   `main` (which prevents merge conflicts between open PRs). Updating `ROADMAP.md` is
+   optional for the same reason.
 
 5. **Optionally preview** the site with `zensical serve`.
 6. Open a pull request and complete the PR template.
 
 ## Pre-commit hooks (optional)
 
-The repository uses [lefthook](https://lefthook.dev) to run the generator, the validator and
-markdownlint on staged files. Install it, then run `lefthook install` once in your clone.
+The repository uses [lefthook](https://lefthook.dev) to run the validator and markdownlint
+on staged files. Install it, then run `lefthook install` once in your clone.
 
 ## Page template
 
@@ -75,10 +79,10 @@ How requests are authenticated and how to integrate.
 - **Disclose affiliation.** If you work on, maintain or are paid by the service, say so in
   the PR. Maintainers may also add a disclosure note to the entry.
 - Do not edit the generated blocks between `<!-- services:start -->` and
-  `<!-- services:end -->` or the `nav` block in `zensical.toml`. Run
-  `python scripts/generate_readme.py` instead.
+  `<!-- services:end -->` or the `nav` block in `zensical.toml`. GitHub Actions runs
+  `python scripts/generate_readme.py` automatically on merge to `main`.
 
 ## Checks
 
-Pull requests run Markdown lint, frontmatter validation, an index sync check, a link check
+Pull requests run Markdown lint, frontmatter validation, index generation, a link check
 and a strict site build. To lint locally: `npx markdownlint-cli2`.

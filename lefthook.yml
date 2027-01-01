@@ -2,10 +2,6 @@
 pre-commit:
   parallel: false
   commands:
-    generate-indexes:
-      glob: "{docs/**/*.md,README.md,zensical.toml}"
-      run: python scripts/generate_readme.py
-      stage_fixed: true
     validate:
       glob: "docs/**/*.md"
       run: python scripts/validate.py

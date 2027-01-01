@@ -19,7 +19,8 @@ list built with Zensical). Follow `CONTRIBUTING.md` for full contributor rules.
 - `scripts/generate_readme.py` - regenerates service lists and nav.
 - `overrides/main.html`, `docs/stylesheets/extra.css`, `docs/javascripts/directory.js` - Zensical
   theme, cards, badges, and client-side directory filtering.
-- `ROADMAP.md` - checklist of planned services (tick `[ ]` to `[x]` when adding a listed entry).
+- `ROADMAP.md` - checklist of planned services (optional to update in PRs; leaving it alone
+  avoids conflicts between concurrent PRs).
 
 ## Adding or editing a service
 
@@ -50,13 +51,17 @@ list built with Zensical). Follow `CONTRIBUTING.md` for full contributor rules.
    - Neutral, factual tone with no marketing adjectives ("best", "leading", "powerful", etc.).
    - No raw HTML in Markdown (`.markdownlint.json` MD033 only allows `<br>`).
 
-## Do not edit by hand
+## Do not edit in PRs
 
 - Blocks between `<!-- services:start -->` and `<!-- services:end -->` in `README.md` and
   `docs/<category>/index.md`.
 - The `# nav:start` ... `# nav:end` block in `zensical.toml`.
 
-Run `python scripts/generate_readme.py` to update them.
+Do **not** commit changes to those generated files in contributor PRs — GitHub Actions
+(`.github/workflows/sync-indexes.yml`) regenerates and commits them on merge to `main`, and
+CI/Pages run `python scripts/generate_readme.py` automatically during builds. Only run
+`python scripts/generate_readme.py` manually when previewing locally or modifying the
+generator script itself (and restore the generated files before committing a service PR).
 
 ## Theme notes
 
@@ -70,10 +75,13 @@ Run `python scripts/generate_readme.py` to update them.
 
 ```sh
 python scripts/validate.py
-python scripts/generate_readme.py --check
 npx --yes markdownlint-cli2@0.18.1
 zensical build --clean --strict
 ```
+
+If you ran `python scripts/generate_readme.py` to preview the new entry in the nav locally,
+revert the generated file diffs (`README.md`, `docs/*/index.md`, `zensical.toml`) before
+committing a service PR.
 
 ## Pull requests
 
