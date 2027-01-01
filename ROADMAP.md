@@ -100,6 +100,7 @@ Hosted Push Services & Apps (docs/hosted-push/)
 [x] Simplepush
 [ ] SpugPush
 [ ] Techulus Push
+[ ] Trigv
 [ ] WirePusher
 [ ] WPUSH
 [ ] WxPusher
@@ -123,7 +124,6 @@ Incident & On-Call Management (docs/incident-on-call/)
 [ ] Splunk On-Call (VictorOps)
 [ ] Squadcast
 [ ] TeamPager
-[ ] Trigv
 [x] Uptime Kuma
 [ ] Watchgoose
 [ ] xMatters
