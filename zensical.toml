@@ -50,6 +50,7 @@ nav = [
     { "HTTP / Webhook" = "protocols-brokers/http-webhook.md" },
     { "MQTT" = "protocols-brokers/mqtt.md" },
     { "Syslog / Remote Syslog" = "protocols-brokers/syslog.md" },
+    { "UnifiedPush" = "protocols-brokers/unifiedpush.md" },
     { "WebPush (VAPID)" = "protocols-brokers/webpush.md" },
   ] },
   { "Notification Routers & Libraries" = [
@@ -65,7 +66,6 @@ nav = [
     { "Gorush" = "self-hosted-push/gorush.md" },
     { "Gotify" = "self-hosted-push/gotify.md" },
     { "ntfy" = "self-hosted-push/ntfy.md" },
-    { "UnifiedPush" = "self-hosted-push/unifiedpush.md" },
   ] },
   { "SMS, Voice & Telephony Gateways" = [
     "sms-voice/index.md",

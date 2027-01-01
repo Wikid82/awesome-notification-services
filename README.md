@@ -53,6 +53,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - [HTTP / Webhook](docs/protocols-brokers/http-webhook.md) - Generic HTTP requests and webhooks supporting JSON, form, XML or plain text.
 - [MQTT](docs/protocols-brokers/mqtt.md) - Lightweight publish-subscribe messaging protocol for brokers and alerts.
 - [Syslog / Remote Syslog](docs/protocols-brokers/syslog.md) - Standardized protocol for forwarding structured log and alert messages.
+- [UnifiedPush](docs/protocols-brokers/unifiedpush.md) - Open protocol for decentralized push notification delivery.
 - [WebPush (VAPID)](docs/protocols-brokers/webpush.md) - Open HTTP standard for encrypted push notifications to browsers and apps.
 
 ### [Notification Routers & Libraries](docs/routers-libraries/index.md)
@@ -68,7 +69,6 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Gorush](docs/self-hosted-push/gorush.md) - Push notification server for APNs and Firebase Cloud Messaging.
 - [Gotify](docs/self-hosted-push/gotify.md) - Self-hosted server for sending and receiving messages in real time.
 - [ntfy](docs/self-hosted-push/ntfy.md) - Simple HTTP-based pub-sub notification service.
-- [UnifiedPush](docs/self-hosted-push/unifiedpush.md) - Open protocol for decentralized push notification delivery.
 
 ### [SMS, Voice & Telephony Gateways](docs/sms-voice/index.md)
 
