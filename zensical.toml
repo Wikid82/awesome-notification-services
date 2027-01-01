@@ -45,7 +45,10 @@ nav = [
   ] },
   { "Protocols & Message Brokers" = [
     "protocols-brokers/index.md",
+    { "AMQP" = "protocols-brokers/amqp.md" },
     { "HTTP / Webhook" = "protocols-brokers/http-webhook.md" },
+    { "MQTT" = "protocols-brokers/mqtt.md" },
+    { "Syslog / Remote Syslog" = "protocols-brokers/syslog.md" },
     { "WebPush (VAPID)" = "protocols-brokers/webpush.md" },
   ] },
   { "Notification Routers & Libraries" = [

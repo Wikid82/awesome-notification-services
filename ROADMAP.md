@@ -135,13 +135,13 @@ Notification Routers & Libraries (docs/routers-libraries/)
 [x] Novu
 [x] Shoutrrr
 Protocols & Message Brokers (docs/protocols-brokers/)
-[ ] AMQP
+[x] AMQP
 [ ] APRS
 [ ] DAPNET / Hampager
 [x] HTTP / Webhook
-[ ] MQTT
+[x] MQTT
 [ ] SMPP (Short Message Peer-to-Peer)
-[ ] Syslog / Remote Syslog
+[x] Syslog / Remote Syslog
 [x] WebPush (VAPID)
 Self-Hosted Push & Alerting (docs/self-hosted-push/)
 [ ] Chanify

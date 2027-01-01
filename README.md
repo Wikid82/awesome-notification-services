@@ -48,7 +48,10 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### [Protocols & Message Brokers](docs/protocols-brokers/index.md)
 
+- [AMQP](docs/protocols-brokers/amqp.md) - Open wire-level messaging protocol for queued and brokered alert delivery.
 - [HTTP / Webhook](docs/protocols-brokers/http-webhook.md) - Generic HTTP requests and webhooks supporting JSON, form, XML or plain text.
+- [MQTT](docs/protocols-brokers/mqtt.md) - Lightweight publish-subscribe messaging protocol for brokers and alerts.
+- [Syslog / Remote Syslog](docs/protocols-brokers/syslog.md) - Standardized protocol for forwarding structured log and alert messages.
 - [WebPush (VAPID)](docs/protocols-brokers/webpush.md) - Open HTTP standard for encrypted push notifications to browsers and apps.
 
 ### [Notification Routers & Libraries](docs/routers-libraries/index.md)
