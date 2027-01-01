@@ -51,6 +51,42 @@ def build_nav() -> str:
     return "\n".join(lines)
 
 
+def documented_titles() -> set[str]:
+    titles = set()
+    for cat in categories():
+        for svc in services(cat):
+            title = read_frontmatter(svc)["title"].strip().lower()
+            titles.add(title)
+            stripped = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+            if stripped:
+                titles.add(stripped)
+    return titles
+
+
+def sync_roadmap(text: str, titles: set[str]) -> str:
+    """Flip unchecked `[ ]` service items in ROADMAP.md to `[x]` when documented."""
+    in_meta_section = False
+    out_lines = []
+    for line in text.splitlines(keepends=True):
+        raw = line.rstrip("\r\n")
+        eol = line[len(raw):]
+        if raw == "Category & Directory Updates":
+            in_meta_section = True
+            out_lines.append(line)
+            continue
+        if in_meta_section and not raw.startswith("["):
+            in_meta_section = False
+        if not in_meta_section and raw.startswith("[ ] "):
+            label = raw[4:].strip()
+            norm = label.lower()
+            stripped = re.sub(r"\s*\([^)]*\)\s*$", "", norm).strip()
+            if norm in titles or (stripped and stripped in titles):
+                out_lines.append(f"[x] {label}{eol}")
+                continue
+        out_lines.append(line)
+    return "".join(out_lines)
+
+
 def build() -> dict:
     """Return {path: new_text} for every generated file."""
     out = {}
@@ -71,6 +107,9 @@ def build() -> dict:
     if not pat.search(old):
         raise SystemExit(f"{toml}: missing nav markers")
     out[toml] = pat.sub(lambda m: m.group(1) + build_nav() + m.group(2), old, count=1)
+    roadmap = ROOT / "ROADMAP.md"
+    if roadmap.exists():
+        out[roadmap] = sync_roadmap(roadmap.read_text(encoding="utf-8"), documented_titles())
     return out
 
 
