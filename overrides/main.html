@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% set is_home = (page.url | default("")) in ["", "/", "index.html"] %}
+  {% if is_home %}
+    <title>{{ config.site_name | e }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {% set is_home = (page.url | default("")) in ["", "/", "index.html"] %}
   {% set title = config.site_name if is_home else page.title ~ " - " ~ config.site_name %}
@@ -72,10 +81,18 @@
 {% macro hosting_badges(val) -%}
   {%- set items = [val] if val is string else (val | default(["hosted"])) -%}
   <span class="ans-badge-group">
+    {%- set bns = namespace(has_prev=false) -%}
     {%- for kind in items -%}
-      {%- if kind != "library" -%}{{ single_hosting_badge(kind) }}{%- endif -%}
+      {%- if kind != "library" -%}
+        {%- if bns.has_prev %} {% endif -%}
+        {{ single_hosting_badge(kind) }}
+        {%- set bns.has_prev = true -%}
+      {%- endif -%}
     {%- endfor -%}
-    {%- if "library" in items -%}{{ single_hosting_badge("library") }}{%- endif -%}
+    {%- if "library" in items -%}
+      {%- if bns.has_prev %} {% endif -%}
+      {{ single_hosting_badge("library") }}
+    {%- endif -%}
   </span>
 {%- endmacro %}
 
@@ -139,7 +156,7 @@
           <span class="ans-stat"><strong>{{ ns.libraries }}</strong> libraries</span>
         {% endif %}
         {% if ns.protocols > 0 %}
-          <span class="ans-stat"><strong>{{ ns.protocols }}</strong> protocol{{ "" if ns.protocols == 1 else "s" }}</span>
+          <span class="ans-stat" title="Entries with type protocol across all categories"><strong>{{ ns.protocols }}</strong> protocol{{ "" if ns.protocols == 1 else "s" }}</span>
         {% endif %}
         <a class="ans-stat-link" href="#directory">Jump to list &darr;</a>
       </div>
