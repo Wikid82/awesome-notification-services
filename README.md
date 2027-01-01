@@ -59,6 +59,7 @@ are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [Apprise](docs/routers-libraries/apprise.md) - Python library and CLI that sends notifications to many services.
 - [Hermes](docs/routers-libraries/hermes.md) - Go notification library with SSRF-safe delivery and retries.
+- [Notifiarr](docs/routers-libraries/notifiarr.md) - Hosted notification router with a companion client and passthrough webhooks.
 - [Novu](docs/routers-libraries/novu.md) - Open-source notification infrastructure for multi-channel messaging.
 - [Shoutrrr](docs/routers-libraries/shoutrrr.md) - Go library and CLI for sending notifications through service URLs.
 

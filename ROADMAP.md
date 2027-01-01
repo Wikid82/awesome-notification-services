@@ -131,7 +131,7 @@ Notification Routers & Libraries (docs/routers-libraries/)
 [x] Apprise
 [x] Hermes
 [ ] IFTTT
-[ ] Notifiarr
+[x] Notifiarr
 [x] Novu
 [x] Shoutrrr
 Protocols & Message Brokers (docs/protocols-brokers/)

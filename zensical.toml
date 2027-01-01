@@ -56,6 +56,7 @@ nav = [
     "routers-libraries/index.md",
     { "Apprise" = "routers-libraries/apprise.md" },
     { "Hermes" = "routers-libraries/hermes.md" },
+    { "Notifiarr" = "routers-libraries/notifiarr.md" },
     { "Novu" = "routers-libraries/novu.md" },
     { "Shoutrrr" = "routers-libraries/shoutrrr.md" },
   ] },
